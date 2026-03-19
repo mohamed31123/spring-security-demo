@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .nav { margin-top: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #4CAF50; }
+    </style>
+</head>
+<body>
+<h1>Page d'accueil</h1>
+<p>Bienvenue sur votre application sécurisée !</p>
+
+<div class="nav">
+    <a th:href="@{/user/dashboard}">Dashboard Utilisateur</a>
+    <a th:href="@{/admin/dashboard}">Dashboard Administrateur</a>
+    <a th:href="@{/logout}">Déconnexion</a>
+</div>
+
+<div th:if="${#authorization.expression('isAuthenticated()')}">
+    <p>Connecté en tant que : <span th:text="${#authentication.name}"></span></p>
+    <p>Rôles : <span th:text="${#authentication.authorities}"></span></p>
+</div>
+</body>
+</html>
